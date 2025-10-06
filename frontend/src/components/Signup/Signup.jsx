@@ -3,6 +3,8 @@ import  {AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai"
 import styles from '../../styles/style';
 import { Link } from 'react-router-dom';
 import {RxAvatar} from "react-icons/rx"
+import { server } from '../../server';
+import axios from "axios";
 function Login() {
   const [email, setEmail]= useState("");
   const [fullName, setFullName]= useState("")
@@ -10,9 +12,29 @@ function Login() {
   const [showPassword,setShowPassword]= useState(false);
   const [avatar,setAvatar]= useState(null);
 
-  const handleSubmit=()=>{
-    console.log("Button clicked!")
-  }
+  const handleSubmit=async(e)=>{
+    e.preventDefault();
+    const config= {headers: {"Content-Type": "multipart/form-data"}};
+    const newForm= new FormData();
+
+    newForm.append("file",avatar);
+    newForm.append("name",fullName);
+    newForm.append("email",email);
+    newForm.append("password",password);
+
+    axios.post(`${server}/api/v2/user/create-user`,newForm,config).then((res)=>{
+      alert(res.data.message);
+      console.log(res.data)
+    }).catch((err)=>{
+      console.log("Error:", err);
+      if (err.response) {
+        alert(err.response.data.message || "Something went wrong!");
+      } else {
+        alert("Network error - make sure backend is running!");
+      }
+    })
+  };
+
 
   const handleFileInputChange=(e)=>{
     const file= e.target.files[0];
@@ -27,7 +49,7 @@ function Login() {
       </div>
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
-          <form className="space-y-6" >
+          <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
               <label
                 htmlFor="email"
@@ -140,7 +162,7 @@ function Login() {
       
       <div >
 
-        <button type='submit' className='group relative w-full h-[40px] flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-500' onSubmit={handleSubmit}>Submit</button>    
+        <button type='submit' className='group relative w-full h-[40px] flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-500'>Submit</button>    
        <div className={`${styles.normalFlex} w-full pt-2`}>
         <h4>Already have an account?</h4>
         <Link to="/login" className="text-blue-600 pl-3">Sign In</Link>

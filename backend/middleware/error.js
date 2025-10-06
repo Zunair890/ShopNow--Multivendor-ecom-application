@@ -1,6 +1,6 @@
-import ErrorHandler from "../utils/ErrorHandler";
+import ErrorHandler from "../utils/ErrorHandler.js";
 
-module.exports = (err, req, res, next) => {
+const errorHandler = (err, req, res, next) => {
   // Set default status code and message
   err.statusCode = err.statusCode || 500;
   err.message = err.message || 'Internal server Error';
@@ -40,3 +40,5 @@ module.exports = (err, req, res, next) => {
     message: err.message,
   });
 };
+
+export default errorHandler;

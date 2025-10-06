@@ -2,6 +2,6 @@ import mongoose from "mongoose";
 
 async function connectDB() {
   mongoose.connection.on("connected", () => console.log("MongoDB connected!"));
-  await mongoose.connect(`${process.env.DB_URL}/e-shop`);
+  await mongoose.connect(`${process.env.DB_URL}/eshop`);
 }
 export default connectDB;
