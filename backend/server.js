@@ -13,8 +13,7 @@ if(process.env.NODE_ENV !== "PRODUCTION"){
 // Now we can safely use environment variables
 const PORT = process.env.PORT || 4000;
 
-console.log(`Environment loaded - PORT: ${PORT}`);
-console.log(`DB_URL loaded: ${process.env.DB_URL ? 'Yes' : 'No'}`);
+
 
 // handling uncaught exceptions
 process.on("uncaughtException",(err)=>{
